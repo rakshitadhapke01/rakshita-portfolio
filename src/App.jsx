@@ -1,6 +1,5 @@
 import React from 'react';
-import { ThemeProvider, CssBaseline, Container, Box } from '@mui/material';
-import theme from './theme';
+import { Container } from 'react-bootstrap';
 import Hero from './components/Hero';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
@@ -9,18 +8,27 @@ import Contact from './components/Contact';
 
 function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Box sx={{ overflowX: 'hidden' }}>
-        <Container maxWidth="lg">
-          <Hero />
-          <Experience />
+    <div style={{ overflowX: 'hidden' }}>
+      <Container className="px-3 px-md-4">
+        <Hero />
+        
+        <div className="my-5 py-5">
           <Skills />
+        </div>
+
+        <div className="my-5 py-5">
+          <Experience />
+        </div>
+
+        <div className="my-5 py-5">
           <Projects />
+        </div>
+
+        <div className="my-5 py-5">
           <Contact />
-        </Container>
-      </Box>
-    </ThemeProvider>
+        </div>
+      </Container>
+    </div>
   );
 }
 

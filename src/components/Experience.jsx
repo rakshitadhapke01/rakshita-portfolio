@@ -1,64 +1,86 @@
 import React from 'react';
-import { Box, Typography, Card, CardContent, Divider, List, ListItem, ListItemIcon, ListItemText, Icon } from '@mui/material';
 
-const experienceList = [
-  "Developed and maintained scalable frontend applications using React.js and Next.js",
-  "Built responsive and user-friendly interfaces for GIS-based applications",
-  "Designed and implemented UI components to enhance application interactivity",
-  "Collaborated with product managers and developers to deliver user-focused solutions",
-  "Created wireframes and prototypes using Figma for better design visualization",
-  "Improved UI consistency and usability by identifying and resolving design issues",
-  "Designed and developed responsive dashboards and web applications",
-  "Worked on SAP-based Helpdesk UI systems and developed frontend for Helpdesk, Travel Desk, and Intranet",
-  "Supported frontend development and technical documentation"
+const expList = [
+  {
+    id: 1,
+    title: 'Executive – UI/UX Developer',
+    company: 'CSTechAI',
+    span: 'Feb 2022 – Present',
+  },
+  {
+    id: 2,
+    title: 'Frontend Development',
+    company:
+      'Developed helpdesk systems, interactive dashboards, homepages, and GIS interfaces using Experience Builder and Web AppBuilder.',
+    span: 'Key Projects',
+  },
+  {
+    id: 3,
+    title: 'Dashboard Engineer',
+    company:
+      'Built and optimized enterprise applications including Travel Desk, Intranet systems, and Ticketing/Helpdesk platforms.',
+    span: 'Enterprise Solutions',
+  },
+  {
+    id: 4,
+    title: 'Bachelor of Engineering (Computer Technology)',
+    company: 'Yeshwantrao Chavan College of Engineering',
+    span: 'Graduated – 2022',
+  },
 ];
 
 const Experience = () => {
   return (
-    <Box sx={{ py: 8 }}>
-      <Typography variant="h2" sx={{ mb: 6, fontWeight: 700 }}>
-        Experience
-      </Typography>
-      
-      <Card sx={{ p: { xs: 2, md: 4 } }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-          <Box sx={{ 
-            bgcolor: 'primary.main', 
-            borderRadius: '50%', 
-            p: 1.5, 
-            display: 'flex', 
-            mr: 3,
-            color: '#000'
-          }}>
-            <Icon fontSize="large">work_outline</Icon>
-          </Box>
-          <Box>
-            <Typography variant="h4" sx={{ fontWeight: 600 }}>CSTechAI</Typography>
-            <Typography variant="h6" color="primary.main">UI/UX Developer</Typography>
-            <Typography variant="body2" color="text.secondary">Feb 2022 - Present | Nagpur, India</Typography>
-          </Box>
-        </Box>
+    <div>
+      <div className="text-center mb-5 pb-3">
+        <h3 className="text-white mb-2">EXPERIENCE</h3>
+        <p className="text-light-secondary m-0">
+          Proven expertise in transforming complex workflows into intuitive, user-friendly interfaces.
+        </p>
+      </div>
 
-        <Divider sx={{ my: 3, borderColor: 'rgba(255,255,255,0.1)' }} />
-        
-        <Box sx={{ ml: { xs: 0, md: 2 } }}>
-          <Typography variant="h6" sx={{ mb: 2 }}>Roles & Responsibilities</Typography>
-          <List>
-            {experienceList.map((item, index) => (
-              <ListItem key={index} sx={{ alignItems: 'flex-start', px: 0, py: 0.5 }}>
-                <ListItemIcon sx={{ minWidth: 40, mt: 0.5, color: 'secondary.main' }}>
-                  <Icon fontSize="small">check_circle_outline</Icon>
-                </ListItemIcon>
-                <ListItemText 
-                  primary={item} 
-                  primaryTypographyProps={{ color: 'text.secondary', fontSize: '1.05rem' }}
-                />
-              </ListItem>
-            ))}
-          </List>
-        </Box>
-      </Card>
-    </Box>
+      <div className="mx-auto" style={{ maxWidth: '900px' }}>
+        {expList.map((item, index) => (
+          <div
+            key={index}
+            className="d-flex flex-column flex-sm-row align-items-sm-center py-4 border-bottom"
+            style={{
+              borderColor: 'rgba(255, 255, 255, 0.05)',
+              transition: 'background-color 0.2s',
+            }}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.02)')
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.backgroundColor = 'transparent')
+            }
+          >
+            {/* LEFT SECTION */}
+            <div className="d-flex align-items-center gap-4 mb-3 mb-sm-0">
+              <div
+                className="bg-white text-dark rounded d-flex align-items-center justify-content-center fw-bold fs-5"
+                style={{ width: '48px', height: '48px', minWidth: '48px' }}
+              >
+                {item.id}
+              </div>
+              <div>
+                <h6 className="text-white fw-semibold mb-1 fs-5">
+                  {item.title}
+                </h6>
+                <p className="text-light-secondary m-0">
+                  {item.company}
+                </p>
+              </div>
+            </div>
+
+            {/* RIGHT SECTION */}
+            <span className="text-light-secondary fw-semibold ms-sm-auto text-sm-end">
+              {item.span}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 };
 

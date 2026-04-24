@@ -1,74 +1,63 @@
 import React from 'react';
-import { Box, Typography, Grid, Card, CardContent, Divider, Link, Icon } from '@mui/material';
 
 const Contact = () => {
   return (
-    <Box sx={{ py: 8, pb: 12 }}>
-      <Grid container spacing={6}>
-        {/* Education Section */}
-        <Grid item xs={12} md={6}>
-          <Typography variant="h3" sx={{ mb: 4, fontWeight: 700 }}>
-            Education
-          </Typography>
-          <Card sx={{ height: '100%' }}>
-            <CardContent sx={{ p: 4, display: 'flex', alignItems: 'flex-start' }}>
-              <Box sx={{ bgcolor: 'secondary.main', color: '#000', borderRadius: '50%', p: 1.5, mr: 3 }}>
-                <Icon fontSize="large">school</Icon>
-              </Box>
-              <Box>
-                <Typography variant="h5" sx={{ fontWeight: 600, mb: 1 }}>
-                  BE (Information Technology)
-                </Typography>
-                <Typography variant="body1" sx={{ color: 'text.secondary', mb: 1 }}>
-                  Yeshwantrao Chavan College of Engineering, Nagpur
-                </Typography>
-                <Typography variant="subtitle2" color="primary.main">
-                  Graduated in 2022
-                </Typography>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
+    <div className="mx-auto mt-5 pt-3" style={{ maxWidth: '800px' }}>
+      <div className="text-center mb-5 pb-4">
+        <h2 className="text-white fw-bold mb-3 display-5">
+          <span className="text-gradient">
+            Say Hi!
+          </span> and tell me about <br/> your idea
+        </h2>
+        <p className="text-light-secondary fs-5">I'm available for freelance work and full-time inquiries.</p>
+      </div>
 
-        {/* Contact Info */}
-        <Grid item xs={12} md={6}>
-          <Typography variant="h3" sx={{ mb: 4, fontWeight: 700 }}>
-            Contact & Profile
-          </Typography>
-          <Card sx={{ height: '100%' }}>
-            <CardContent sx={{ p: 4 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                <Icon color="primary" sx={{ mr: 2 }}>email</Icon>
-                <Link href="mailto:rakshitadhapke01@gmail.com" color="inherit" underline="hover">
-                  <Typography variant="body1">rakshitadhapke01@gmail.com</Typography>
-                </Link>
-              </Box>
-              
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                <Icon color="primary" sx={{ mr: 2 }}>phone</Icon>
-                <Typography variant="body1">+91 9764953470</Typography>
-              </Box>
-              
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                <Icon color="primary" sx={{ mr: 2 }}>location_on</Icon>
-                <Typography variant="body1">Nagpur, Maharashtra, India</Typography>
-              </Box>
+      <div className="row g-4 mb-5 pb-3">
+        <div className="col-12 col-sm-6">
+          <div className="form-group">
+            <label className="custom-label mb-1">Name :</label>
+            <input type="text" className="form-control custom-input" />
+          </div>
+        </div>
+        <div className="col-12 col-sm-6">
+          <div className="form-group">
+            <label className="custom-label mb-1">Email :</label>
+            <input type="email" className="form-control custom-input" />
+          </div>
+        </div>
+        <div className="col-12">
+          <div className="form-group">
+            <label className="custom-label mb-1">Project details :</label>
+            <textarea className="form-control custom-input" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
 
-              <Divider sx={{ my: 3, borderColor: 'rgba(255,255,255,0.1)' }} />
-              
-              <Typography variant="body2" color="text.secondary">
-                Fluent in English, Hindi, and Marathi. Married. DOB: 23rd September 1999.
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
-      <Box sx={{ mt: 8, textAlign: 'center' }}>
-         <Typography variant="body2" color="text.secondary">
-           © {new Date().getFullYear()} Rakshita Mahant. All rights reserved.
-         </Typography>
-      </Box>
-    </Box>
+      <p className="text-light-secondary mb-3">What are you interested in?</p>
+      <div className="d-flex flex-wrap gap-3 mb-5 pb-4">
+        {['UI/UX Design', 'Frontend React', 'Enterprise Tools', 'Web Applications', 'Dashboard Design'].map((chip, idx) => (
+          <div key={idx} className="rounded-pill px-4 py-2" style={{ 
+            border: '1px solid rgba(255,255,255,0.2)', color: '#A1A1AA', cursor: 'pointer', transition: 'all 0.3s'
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#A855F7'; e.currentTarget.style.color = '#FAFAFA'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'; e.currentTarget.style.color = '#A1A1AA'; }}
+          >
+            {chip}
+          </div>
+        ))}
+      </div>
+
+      <div className="d-flex justify-content-end align-items-center mb-5">
+        <button className="btn btn-gradient btn-lg fw-semibold px-5 border-0" style={{ paddingTop: '16px', paddingBottom: '16px' }}>
+          Send message Now
+        </button>
+      </div>
+
+      <div className="d-flex justify-content-between pt-4 mt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+        <span className="text-light-secondary fs-6 mb-0">rakshitadhapke01@gmail.com</span>
+        <span className="text-light-secondary fs-6 mb-0">© {new Date().getFullYear()} Rakshita Mahant</span>
+      </div>
+    </div>
   );
 };
 
